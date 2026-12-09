@@ -5,9 +5,14 @@ import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { ArrowLeft, ExternalLink, Code2, CheckCircle2 } from "lucide-react";
 import { getProjectBySlug, getPortfolioData } from "@/services/portfolio";
+import { portfolioProjects } from "@/data/portfolio";
 import { Footer } from "@/components/sections/Footer";
 
-export const dynamic = "force-dynamic";
+export function generateStaticParams() {
+  return portfolioProjects.map((project) => ({
+    slug: project.slug,
+  }));
+}
 
 type PageProps = {
   params: Promise<{ slug: string }>;
